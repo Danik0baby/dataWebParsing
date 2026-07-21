@@ -7,7 +7,7 @@ names = html.find_all("a", title=True)
 
 price = html.find_all("p", class_ = "price_color")
 
-for i, c in zip(price, names):
-    
-    print(c.text)
-    print(i.text)
+
+with open("prices.json", "w") as file:
+    for i, c in zip(price, names):
+        file.write(c.text + " " + i.text + "\n")
